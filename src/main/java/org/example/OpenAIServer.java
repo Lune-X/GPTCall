@@ -12,11 +12,14 @@ import java.io.IOException;
 
 public class OpenAIServer {
 
-    // OpenAI API key
-    private static final String API_KEY = "39baa8d480a24d73a267a78310d54433";
+    // Read the AI/ML API credential from the environment, never from source.
+    private static final String API_KEY = System.getenv("AIML_API_KEY");
     private static final String GPT_API_URL = "https://api.aimlapi.com/chat/completions";
 
     public static void main(String[] args) {
+        if (API_KEY == null || API_KEY.isBlank()) {
+            throw new IllegalStateException("Set AIML_API_KEY before starting OpenAIServer.");
+        }
 
         // 创建Javalin服务器
         Javalin app = Javalin.create().start(7000);
